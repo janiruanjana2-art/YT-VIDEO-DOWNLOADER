@@ -4,45 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YT DOWNLOADER</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#050505;color:#fff;font-family:Arial;text-align:center;padding:30px 16px}
-h1{letter-spacing:4px} h1 span{color:#ff0033}
-input{width:90%;max-width:520px;padding:16px;border-radius:14px;border:1px solid #d4af37;background:#111;color:#fff}
-button{margin-top:16px;padding:16px 34px;border:0;border-radius:14px;background:linear-gradient(90deg,#ff0033,#d4af37);color:#fff;font-weight:bold;letter-spacing:2px}
-.card{max-width:560px;margin:24px auto;background:#111;border:1px solid #333;border-radius:18px;padding:18px}
-a{display:block;margin:10px;padding:14px;background:#1c1c1c;color:#ffd700;border-radius:12px;text-decoration:none}
-video{width:100%;border-radius:12px}
-.spin{width:54px;height:54px;border:4px solid #333;border-top-color:#ff0033;border-radius:50%;margin:24px auto;animation:s 1s linear infinite}
-@keyframes s{to{transform:rotate(360deg)}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#3a000d,#050505 55%);color:#fff;font-family:Inter,Arial;text-align:center;padding:28px 16px;overflow-x:hidden}
+.gold{background:linear-gradient(90deg,#8a6a1f,#ffe9a8,#d4af37,#fff3c4,#8a6a1f);-webkit-background-clip:text;color:transparent}
+.logo{width:86px;height:86px;margin:18px auto;border-radius:24px;background:linear-gradient(145deg,#ff0033,#7a0019);display:grid;place-items:center;font-size:38px;box-shadow:0 0 45px #ff003366,0 0 0 1px #d4af3766;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{font-family:Cinzel,serif;letter-spacing:6px;font-size:clamp(28px,7vw,46px);margin:8px}
+.sub{letter-spacing:4px;color:#cbb26a;font-size:12px}
+.tabs{display:flex;gap:10px;justify-content:center;margin:26px 0;flex-wrap:wrap}
+.tab{padding:11px 22px;border:1px solid #d4af3755;border-radius:999px;color:#ffe9a8;background:#ffffff08}
+.tab.on{background:linear-gradient(90deg,#ff0033,#d4af37);color:#fff;border:0}
+.box{max-width:620px;margin:auto;background:linear-gradient(180deg,#ffffff10,#ffffff05);border:1px solid #d4af3744;border-radius:28px;padding:24px;backdrop-filter:blur(14px);box-shadow:0 30px 80px #000}
+input{width:100%;padding:18px;border-radius:16px;border:1px solid #d4af3755;background:#0009;color:#fff;font-size:16px;outline:none}
+.btn{width:100%;margin-top:16px;padding:18px;border:0;border-radius:16px;background:linear-gradient(90deg,#8a6a1f,#ffe9a8,#d4af37);color:#1a1200;font-weight:800;letter-spacing:3px;font-size:16px;cursor:pointer;box-shadow:0 12px 35px #d4af3744}
+.card{max-width:620px;margin:22px auto;background:#0d0d0d;border:1px solid #d4af3744;border-radius:24px;padding:20px}
+a.q{display:flex;justify-content:space-between;margin:10px 0;padding:16px;background:#171717;color:#ffe9a8;border:1px solid #ffffff14;border-radius:14px;text-decoration:none;font-weight:700}
+video{width:100%;border-radius:16px;background:#000}
+#load{display:none;position:fixed;inset:0;background:#000e;z-index:9;place-items:center}
+.ring{width:110px;height:110px;border-radius:50%;border:3px solid #333;border-top-color:#ff0033;border-right-color:#d4af37;animation:spin 1s linear infinite;display:grid;place-items:center;font-size:34px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eq{display:flex;gap:5px;justify-content:center;margin-top:18px}.eq i{width:5px;height:22px;background:linear-gradient(#ff0033,#d4af37);animation:eq .7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1.4)}}
 </style>
 </head>
 <body>
-<h1>YT <span>DOWNLOADER</span></h1>
-<p>Videos &nbsp; Shorts &nbsp; Music</p>
-<input id="url" placeholder="Paste YouTube link here">
-<br><button onclick="go()">DOWNLOAD NOW</button>
+<div id="load"><div><div class="ring">▶</div><div class="eq"><i></i><i></i><i></i><i></i></div><p class="gold" style="letter-spacing:3px">FETCHING YOUR VIDEO</p></div></div>
+
+<div class="logo">▶</div>
+<h1>YT <span class="gold">DOWNLOADER</span></h1>
+<div class="sub">PREMIUM • LUXURY • FAST</div>
+
+<div class="tabs"><div class="tab on">🎬 Videos</div><div class="tab">⚡ Shorts</div><div class="tab">🎵 Music</div></div>
+
+<div class="box">
+<input id="url" placeholder="Paste YouTube link here...">
+<button class="btn" onclick="go()">⬇ DOWNLOAD NOW</button>
+<p style="color:#aaa">Videos, Shorts and Music — free, with no login</p>
+</div>
 <div id="out"></div>
+
 <script>
 const idFrom=u=>{let m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on')});
 async function go(){
- const u=document.getElementById('url').value.trim(), id=idFrom(u), out=document.getElementById('out');
- if(!id){out.innerHTML='<p>Invalid YouTube link</p>';return}
- out.innerHTML='<div class="spin"></div><p>Fetching video...</p>';
- let title='Your Video', author='';
- try{let r=await fetch('https://noembed.com/embed?url='+encodeURIComponent(u));let j=await r.json();title=j.title||title;author=j.author_name||''}catch(e){}
- const hosts=['invidious.nerdvpn.de','inv.nadeko.net','invidious.jing.rocks','yt.artemislena.eu'];
+ const u=url.value.trim(),id=idFrom(u);
+ if(!id){out.innerHTML='<div class="card">Invalid YouTube link</div>';return}
+ load.style.display='grid';
+ let title='Your Video',author='';
+ try{let j=await(await fetch('https://noembed.com/embed?url='+encodeURIComponent(u))).json();title=j.title||title;author=j.author_name||''}catch(e){}
+ const hosts=['invidious.nerdvpn.de','inv.nadeko.net','invidious.jing.rocks','yt.artemislena.eu','invidious.privacyredirect.com'];
  for(let h of hosts){
   try{
-   let r=await fetch('https://'+h+'/api/v1/videos/'+id); if(!r.ok) continue;
-   let j=await r.json(); let f=[...(j.formatStreams||[]),...(j.adaptiveFormats||[])];
-   if(!f.length) continue;
-   let html='<div class="card"><h3>'+title+'</h3><p>'+author+'</p>';
-   if(j.formatStreams&&j.formatStreams[0]) html+='<video controls src="'+j.formatStreams[0].url+'"></video>';
-   f.slice(0,12).forEach(x=>{html+='<a target="_blank" href="'+x.url+'">⬇ '+(x.qualityLabel||x.resolution||x.type||'Download')+'</a>'});
-   out.innerHTML=html+'</div>'; return;
+   let r=await fetch('https://'+h+'/api/v1/videos/'+id);if(!r.ok)continue;
+   let j=await r.json(),f=[...(j.formatStreams||[]),...(j.adaptiveFormats||[])];
+   if(!f.length)continue;
+   let html='<div class="card"><h3>'+title+'</h3><p style="color:#cbb26a">'+author+'</p>';
+   if(j.formatStreams?.[0])html+='<video controls src="'+j.formatStreams[0].url+'"></video>';
+   f.slice(0,12).forEach(x=>html+='<a class="q" target="_blank" href="'+x.url+'"><span>⬇ '+(x.qualityLabel||x.resolution||'Audio')+'</span><span>'+(x.container||'')+'</span></a>');
+   load.style.display='none';out.innerHTML=html+'</div>';return;
   }catch(e){}
  }
- out.innerHTML='<div class="card"><h3>'+title+'</h3><p>'+author+'</p><p>Download blocked for this video. Try another link.</p></div>';
+ load.style.display='none';
+ out.innerHTML='<div class="card"><h3>'+title+'</h3><p>'+author+'</p><p>Download blocked for this video. Try another public link.</p></div>';
 }
 </script>
 </body>
